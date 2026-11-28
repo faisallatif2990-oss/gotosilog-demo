@@ -3,298 +3,464 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>GOTO@SILOG — Filipino Silog House, Panorama City</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FFF7EA; --bg2:#FBEED3; --surface:#FFFFFF; --surface2:#FFF1DA;
-  --ink:#221407; --ink2:#5C4630; --line:#EAD9BC;
-  --red:#B3271E; --red-dark:#8C1D16; --yolk:#E9A426; --yolk-soft:#FBD97B;
-  --green:#1E7A46; --dark:#1D1108; --dark2:#2A1A0E;
-  --radius:16px; --shadow:0 10px 30px rgba(60,32,4,.12);
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#17100A; --bg2:#20150B; --surface:#251A10; --surface2:#2E2012;
-    --ink:#F7EAD3; --ink2:#C9AE8A; --line:#3D2C19; --red:#E05246; --red-dark:#C73E33;
-    --shadow:0 10px 30px rgba(0,0,0,.45); }
+  --bg:#0a0a10; --bg2:#101018; --panel:#12121c;
+  --ink:#f4efe4; --ink2:#a79f8f; --ink3:#6f6a5e;
+  --orange:#f2762e; --amber:#ffa03c;
+  --line:rgba(244,239,228,.16); --line2:rgba(244,239,228,.34);
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.display{font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
-img{max-width:100%;display:block}
-button{font:inherit;cursor:pointer;min-height:44px}
-a{color:var(--red)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
-/* header */
-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.hbar{display:flex;align-items:center;gap:10px;padding:10px 0}
-.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none;white-space:nowrap}
-.logo span{color:var(--red)}
-.hnav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 18px;font-weight:700;text-decoration:none;min-height:44px;font-size:.95rem}
-.btn:hover{border-color:var(--ink2)}
-.btn-red{background:var(--red);border-color:var(--red);color:#FFF6E8}
-.btn-red:hover{background:var(--red-dark);border-color:var(--red-dark)}
-.btn-dark{background:var(--dark);border-color:var(--dark);color:#FFF3DF}
-.btn-ghost{background:transparent}
-.cart-count{background:var(--yolk);color:#2A1802;border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;padding:0 6px}
-/* hero */
-.hero{background:var(--dark);color:#FFF3DF;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1fr;gap:8px;padding:34px 0 10px}
-@media(min-width:880px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;padding:52px 0 26px}}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--dark2);border:1px solid #4A2F16;color:var(--yolk-soft);border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:700;width:fit-content}
-.hero h1{font-size:clamp(2.4rem,7vw,4.2rem);font-weight:800;margin:16px 0 12px}
-.hero h1 em{font-style:normal;color:var(--yolk)}
-.hero p.lede{font-size:1.08rem;color:#EBD9BC;max-width:34rem;margin:0 0 20px}
-.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.hero-facts{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:26px}
-.fact{background:var(--dark2);border:1px solid #4A2F16;border-radius:12px;padding:9px 13px;font-size:.88rem;font-weight:600;color:#F3E3C6}
-.fact b{color:#fff}
-.stars{color:var(--yolk)}
-#plate3d{width:100%;height:340px;position:relative}
-@media(min-width:880px){#plate3d{height:440px}}
-#plate3d canvas{width:100%!important;height:100%!important;display:block;touch-action:pan-y}
-.plate-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
-.plate-fallback img{width:78%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:10px solid #F6E7CB;box-shadow:var(--shadow)}
-.plate-caption{text-align:center;color:#C9AE8A;font-size:.82rem;padding:0 0 22px;font-weight:600}
-/* ticker */
-.ticker{background:var(--red);color:#FFEFD2;overflow:hidden;white-space:nowrap}
-.ticker-inner{display:inline-block;padding:10px 0;font-weight:800;letter-spacing:.08em;font-size:.8rem;text-transform:uppercase;animation:tick 26s linear infinite}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion: reduce){.ticker-inner{animation:none}}
-/* sections */
-section{padding:52px 0}
-.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
-.sec-head h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800}
-.sec-sub{color:var(--ink2);max-width:38rem;margin:6px 0 22px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
-.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px}
-.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.menu-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
-@media(min-width:620px){.menu-grid{grid-template-columns:1fr 1fr}}
-@media(min-width:960px){.menu-grid{grid-template-columns:1fr 1fr 1fr}}
-.dish{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(60,32,4,.05)}
-.dish img{width:100%;height:180px;object-fit:cover}
-.dish-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.dish-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.dish h3{font-size:1.12rem;font-weight:700}
-.price{font-weight:800;color:var(--red);white-space:nowrap;font-variant-numeric:tabular-nums}
-.dish p{margin:0;color:var(--ink2);font-size:.92rem;flex:1}
-.tag{display:inline-block;background:var(--surface2);border:1px solid var(--line);color:var(--ink2);font-size:.78rem;font-weight:700;border-radius:6px;padding:3px 8px;width:fit-content}
-.add-row{display:flex;align-items:center;gap:8px;margin-top:10px}
-.add-btn{flex:1;background:var(--red);color:#FFF6E8;border:none;border-radius:10px;font-weight:800;padding:11px}
-.add-btn:hover{background:var(--red-dark)}
-.add-btn.added{background:var(--green)}
-.qty-ctl{display:none;align-items:center;gap:6px}
-.qty-ctl.show{display:flex}
-.qty-ctl button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);font-weight:800;font-size:1.05rem;color:var(--ink)}
-.qty-num{min-width:26px;text-align:center;font-weight:800}
-/* steps */
-.steps{display:grid;gap:14px;grid-template-columns:1fr}
-@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.step .num{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;color:var(--yolk);-webkit-text-stroke:1px var(--ink2)}
-.step h3{font-size:1.1rem;margin:8px 0 6px}
-.step p{margin:0;color:var(--ink2);font-size:.94rem}
-/* about / visit */
-.split{display:grid;gap:26px;grid-template-columns:1fr}
-@media(min-width:880px){.split{grid-template-columns:1fr 1fr;align-items:center}}
-.about-img{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
-.about-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
-.visit-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.visit-card dl{margin:0;display:grid;gap:14px}
-.visit-card dt{font-size:.82rem;font-weight:700;color:var(--ink2)}
-.visit-card dd{margin:2px 0 0;font-weight:700;font-size:1.02rem}
-.visit-card dd a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--yolk);display:inline-block;padding:5px 0}
-/* footer */
-footer{background:var(--dark);color:#EBD9BC;padding:44px 0 30px;margin-top:10px}
-footer a{color:var(--yolk-soft)}
-.fgrid{display:grid;gap:24px;grid-template-columns:1fr}
-@media(min-width:760px){.fgrid{grid-template-columns:1.2fr 1fr 1fr}}
-footer h3{color:#fff;font-size:1.05rem;margin-bottom:10px}
-footer p,footer li{font-size:.92rem}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-footer ul a{display:inline-flex;align-items:center;min-height:32px}
-.fine{border-top:1px solid #3A2512;margin-top:28px;padding-top:18px;font-size:.82rem;color:#B99B72;display:grid;gap:6px}
-@media(max-width:560px){
-  .logo{font-size:1.08rem}
-  .hbar{gap:6px}
-  .hnav{gap:6px}
-  .hnav .btn{padding:8px 13px;font-size:.9rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+a{color:var(--ink)}
+::selection{background:var(--orange);color:#0a0a10}
+.label{font-family:var(--sans);font-size:.66rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
+em.acc{font-style:italic;color:var(--orange)}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:14px;padding:14px 22px;background:linear-gradient(180deg,rgba(10,10,16,.88),rgba(10,10,16,0));}
+.wordmark{font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.wordmark b{font-style:normal;font-weight:900;color:var(--orange)}
+.topnav{margin-left:auto;display:flex;align-items:center;gap:20px}
+.topnav a,.topnav button{background:none;border:none;color:var(--ink);text-decoration:none;font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
+.topnav a:hover,.topnav button:hover{color:var(--amber)}
+.cartbtn{border:1px solid var(--line2)!important;border-radius:999px;padding:9px 16px!important}
+.cart-count{background:var(--orange);color:#140a02;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;padding:0 6px;margin-left:7px;letter-spacing:0}
+@media(max-width:640px){.topnav{gap:9px}.topnav .hideS,.topnav .hideM{display:none}.topnav a,.topnav button{font-size:.62rem;letter-spacing:.13em;padding:8px 1px}.wordmark{font-size:.92rem}.topbar{padding:12px 14px}.cartbtn{padding:8px 11px!important}.cart-count{min-width:20px;height:20px;margin-left:5px}}
+
+/* ---------- pinned showcase ---------- */
+.show-track{position:relative}
+.show-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.dish-layer{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity}
+.dish-layer.live{pointer-events:auto}
+.dish-left{position:absolute;left:5vw;top:50%;transform:translateY(-54%);width:min(30vw,380px);z-index:5}
+.dish-num{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(4.2rem,8.5vw,8rem);line-height:.9;color:var(--ink)}
+.dish-cap{margin-top:10px}
+.dish-name{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(2.1rem,4.2vw,3.9rem);line-height:1.02;margin:20px 0 14px}
+.dish-desc{color:var(--ink2);font-size:.95rem;max-width:30ch;margin:0 0 20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dish-price{font-family:var(--serif);font-size:1.7rem;font-weight:700}
+.dish-price small{font-family:var(--sans);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);display:block;margin-bottom:2px}
+.ctl-row{display:flex;align-items:center;gap:12px;margin-top:16px}
+.add-btn{background:transparent;border:1px solid var(--line2);color:var(--ink);border-radius:999px;padding:11px 22px;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;min-height:44px}
+.add-btn:hover{border-color:var(--orange);color:var(--amber)}
+.add-btn.added{background:var(--orange);border-color:var(--orange);color:#140a02}
+.qty-ctl{display:none;align-items:center;gap:4px}
+.qty-ctl.show{display:inline-flex}
+.qty-ctl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);font-size:1.05rem}
+.qty-num{min-width:24px;text-align:center;font-weight:700;font-family:var(--serif);font-size:1.1rem}
+.dish-photo{position:absolute;left:50%;top:46%;width:min(44vw,600px);aspect-ratio:1/1;transform:translate(-50%,-50%);z-index:3;will-change:transform}
+.dish-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 40px 90px rgba(0,0,0,.65)}
+.chip{position:absolute;top:50%;left:50%;width:104px;height:104px;border-radius:50%;overflow:hidden;z-index:4;opacity:0;will-change:transform,opacity;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.chip img{width:100%;height:100%;object-fit:cover}
+.giant{position:absolute;left:50%;bottom:4.5vh;transform:translateX(-50%);z-index:6;font-family:var(--serif);font-weight:900;font-style:normal;font-size:19vw;line-height:.82;letter-spacing:-.01em;white-space:nowrap;background:linear-gradient(100deg,var(--g1),var(--g2) 55%,#fff8ec);-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform,filter,opacity;pointer-events:none}
+.giant.long{font-size:12.5vw}
+.show-foot{position:absolute;left:5vw;bottom:3.2vh;z-index:7}
+.show-hint{position:absolute;right:5vw;bottom:3.2vh;z-index:7;text-align:right}
+.dish-index{position:absolute;right:20px;top:50%;transform:translateY(-50%);z-index:8;display:flex;flex-direction:column;gap:2px}
+.dish-index button{background:none;border:none;color:var(--ink3);font-family:var(--serif);font-style:italic;font-size:.92rem;padding:6px 4px;min-height:32px;text-align:right;transition:color .3s}
+.dish-index button.on{color:var(--orange)}
+.dish-index button:hover{color:var(--ink)}
+@media(max-width:760px){
+  .dish-left{left:6vw;top:10vh;transform:none;width:86vw}
+  .dish-num{font-size:3rem}
+  .dish-name{font-size:1.8rem;margin:8px 0 6px}
+  .dish-desc{font-size:.82rem;-webkit-line-clamp:3;margin-bottom:10px;max-width:34ch}
+  .dish-price{font-size:1.3rem}
+  .ctl-row{margin-top:9px}
+  .dish-photo{width:60vw;top:67%}
+  .giant{font-size:21vw;bottom:5.5vh}
+  .giant.long{font-size:13.5vw}
+  .chip{width:64px;height:64px}
+  .dish-index{display:none}
+  .show-foot{display:none}
+  .show-hint{right:6vw}
 }
-/* sheets / overlays */
-.sheet{position:fixed;inset:0;z-index:80;display:none}
+.showcase-reduced .show-stage{position:relative;height:auto}
+.showcase-reduced .dish-layer{position:relative;opacity:1!important;pointer-events:auto;min-height:100svh}
+
+/* ---------- marquee ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--bg)}
+.marquee-inner{display:inline-block;white-space:nowrap;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.5rem,3.4vw,2.6rem);color:var(--ink);animation:mq 46s linear infinite}
+.marquee-inner i{font-style:italic;color:var(--orange);padding:0 .35em}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.marquee-inner{animation:none}}
+
+/* ---------- story ---------- */
+.story{padding:110px 6vw 90px;max-width:1200px;margin:0 auto}
+.story p{font-family:var(--serif);font-weight:500;font-size:clamp(1.55rem,3.4vw,2.7rem);line-height:1.42;margin:0}
+.story p em{color:var(--orange)}
+.inline-img{display:inline-block;width:2.3em;height:1.05em;object-fit:cover;border-radius:999px;vertical-align:-.14em;margin:0 .08em}
+.story .label{display:block;margin-bottom:26px}
+
+/* ---------- process strip ---------- */
+.proc-track{position:relative}
+.proc-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.proc-head{position:absolute;left:5vw;top:12vh;z-index:5;width:min(400px,80vw)}
+.proc-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.05;margin:12px 0 0}
+.proc-strip{display:flex;gap:4vw;padding-left:38vw;will-change:transform}
+.proc-card{flex:none;width:min(300px,62vw)}
+.proc-card .ph{height:52vh;overflow:hidden}
+.proc-card .ph img{width:100%;height:100%;object-fit:cover}
+.proc-card .pn{font-family:var(--serif);font-style:italic;font-size:1.5rem;margin-top:16px}
+.proc-card .pn b{font-weight:500;color:var(--orange);margin-right:.4em}
+.proc-card p{color:var(--ink2);font-size:.88rem;margin:4px 0 0;max-width:26ch}
+@media(max-width:760px){.proc-strip{padding-left:8vw;padding-top:16vh}.proc-head{top:9vh}.proc-card .ph{height:44vh}}
+
+/* ---------- interlude ---------- */
+.interlude{height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.interlude .big{font-family:var(--serif);font-weight:900;font-size:27vw;line-height:.85;letter-spacing:.01em;background-image:url('assets/tapsilog.jpg');background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform,opacity;text-align:center}
+
+/* ---------- full bleed ---------- */
+.fullbleed{position:relative;height:92vh;overflow:hidden}
+.fullbleed img{width:100%;height:116%;object-fit:cover;will-change:transform}
+.fullbleed figcaption{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(1rem,2vw,1.35rem);color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.8);padding:0 20px}
+
+/* ---------- sticky lists ---------- */
+.sticky-sec{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:110px 6vw;max-width:1440px;margin:0 auto}
+.sticky-left{position:sticky;top:110px;align-self:start}
+.sticky-left h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,4.6vw,3.8rem);line-height:1.06;margin:14px 0 26px}
+.sticky-left .ph{overflow:hidden}
+.sticky-left .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.dlist{display:flex;flex-direction:column}
+.drow{display:flex;align-items:baseline;gap:12px;padding:17px 2px;border-bottom:1px solid transparent}
+.drow .nm{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(1.25rem,2.2vw,1.7rem);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.drow .dots{flex:1;border-bottom:2px dotted var(--line2);transform:translateY(-5px);min-width:14px}
+.drow .vl{color:var(--ink2);font-size:.92rem;text-align:right;min-width:0}
+.drow .pr{font-family:var(--serif);font-size:1.2rem;font-weight:700;white-space:nowrap}
+.mini-add{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);font-size:1.05rem;align-self:center}
+.mini-add:hover{border-color:var(--orange);color:var(--amber)}
+.mini-add.added{background:var(--orange);border-color:var(--orange);color:#140a02}
+@media(max-width:820px){.sticky-sec{grid-template-columns:1fr;padding:70px 6vw}.sticky-left{position:relative;top:0}}
+
+/* ---------- the menu ---------- */
+.menu-sec{padding:100px 6vw 40px;max-width:1200px;margin:0 auto}
+.menu-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;margin:14px 0 10px}
+.menu-head p{color:var(--ink2);max-width:52ch;margin:0 0 10px}
+.cat-label{margin:44px 0 4px;color:var(--amber)}
+.mrow{cursor:default}
+.mrow .nm{transition:color .25s}
+.mrow:hover .nm{color:var(--orange)}
+#hoverThumb{position:fixed;width:132px;height:132px;object-fit:cover;border-radius:50%;pointer-events:none;z-index:55;opacity:0;transform:translate(-50%,-58%) scale(.85);transition:opacity .22s,transform .22s;box-shadow:0 20px 44px rgba(0,0,0,.6)}
+#hoverThumb.on{opacity:1;transform:translate(-50%,-58%) scale(1)}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#180b01;border:none;border-radius:999px;padding:15px 30px;font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;min-height:52px;text-decoration:none}
+.pill:hover{background:var(--amber)}
+.menu-cta{margin:52px 0 10px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.menu-cta .tot{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--ink2)}
+
+/* ---------- whole-menu board ---------- */
+.board-wrap{padding:70px 4vw 90px;overflow:hidden}
+.board{will-change:transform,filter;transform-origin:center top}
+.board h3{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(1.6rem,3.4vw,2.6rem);text-align:center;margin:0 0 34px}
+.board-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4vw;max-width:1280px;margin:0 auto}
+.brow{display:flex;align-items:baseline;gap:8px;padding:7px 0;font-size:.92rem}
+.brow .nm{font-family:var(--serif);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-3px);min-width:12px}
+.brow .pr{font-family:var(--serif);font-weight:700}
+.brow.hl .nm{color:var(--orange)}
+@media(max-width:820px){.board-cols{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.board-cols{grid-template-columns:1fr}}
+
+/* ---------- fire / stat ---------- */
+.fire-sec{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;padding:120px 6vw;max-width:1440px;margin:0 auto;align-items:center;overflow:hidden}
+.fire-sec h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.04;margin:14px 0 18px}
+.fire-sec p{color:var(--ink2);max-width:46ch;margin:0 0 28px}
+.fire-sec .ph{overflow:hidden}
+.fire-sec .ph img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.bignum{font-family:var(--serif);font-weight:900;font-size:clamp(7rem,19vw,17rem);line-height:.85;text-align:center;background:linear-gradient(160deg,#ffd98a,var(--amber) 35%,var(--orange) 65%,#c22e0e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bignum-cap{text-align:center;margin-top:14px}
+.ember{position:absolute;border-radius:50%;background:var(--amber);opacity:0;pointer-events:none;animation:ember 7s linear infinite}
+@keyframes ember{0%{transform:translateY(0);opacity:0}12%{opacity:.75}100%{transform:translateY(-46vh) translateX(2vw);opacity:0}}
+@media(max-width:820px){.fire-sec{grid-template-columns:1fr;padding:80px 6vw}}
+@media (prefers-reduced-motion: reduce){.ember{animation:none}}
+
+/* ---------- three cards ---------- */
+.trio{padding:40px 6vw 110px;max-width:1340px;margin:0 auto}
+.trio-row{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5vw;perspective:1200px}
+.tcard{transform:rotateX(9deg) translateY(26px);opacity:0;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity 1s}
+.tcard.in{transform:rotateX(0) translateY(0);opacity:1}
+.tcard .ph{overflow:hidden;height:56vh}
+.tcard .ph img{width:100%;height:100%;object-fit:cover}
+.tcard .tn{display:flex;align-items:baseline;gap:12px;margin-top:16px}
+.tcard .tn .nm{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(1.3rem,2.4vw,1.8rem)}
+.tcard .tn .dots{flex:1;border-bottom:2px dotted var(--line2);transform:translateY(-4px)}
+.tcard .tn .pr{font-family:var(--serif);font-weight:700;font-size:1.15rem}
+@media(max-width:760px){.trio-row{grid-template-columns:1fr}.tcard .ph{height:44vh}}
+
+/* ---------- wipe + manifesto ---------- */
+.wipe-sec{position:relative;min-height:130vh;overflow:hidden}
+.wipe-blob{position:absolute;width:130vw;height:60vh;left:-15vw;border-radius:50%;filter:blur(50px);opacity:.85;will-change:transform;pointer-events:none}
+.wipe-blob.b1{top:6vh;background:radial-gradient(closest-side,#ff8a2a,rgba(255,110,20,.35) 60%,transparent)}
+.wipe-blob.b2{top:26vh;background:radial-gradient(closest-side,#ffd9a0,rgba(255,190,90,.3) 60%,transparent)}
+.manifesto{position:relative;z-index:3;padding:22vh 6vw 16vh;text-align:center;background-image:linear-gradient(rgba(10,10,16,.72),rgba(10,10,16,.82)),url('assets/halo.jpg');background-size:cover;background-position:center}
+.manifesto .l1,.manifesto .l2,.manifesto .l3{font-family:var(--serif);font-size:clamp(3rem,10.5vw,8.5rem);line-height:1.04;display:block}
+.manifesto .l1{font-weight:700;color:#fff}
+.manifesto .l2{font-style:italic;font-weight:600;color:var(--orange)}
+.manifesto .l3{font-weight:500;color:#cfd6e6}
+.floaty{position:absolute;width:120px;height:120px;border-radius:50%;object-fit:cover;z-index:4;opacity:0;box-shadow:0 20px 44px rgba(0,0,0,.6);will-change:opacity,transform}
+@media(max-width:760px){.floaty{width:76px;height:76px}}
+
+/* ---------- closing ---------- */
+.closing{padding:130px 6vw 0;text-align:center}
+.closing .small{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,2.2vw,1.45rem);color:var(--ink2);max-width:56ch;margin:0 auto}
+.closing h2{font-family:var(--serif);font-weight:700;font-size:clamp(3.2rem,11vw,9rem);line-height:1;margin:26px 0 34px}
+.closing .sub{color:var(--ink2);margin:0 auto 8px;max-width:52ch}
+footer{margin-top:100px;border-top:1px solid var(--line);padding:56px 6vw 34px;background:var(--bg2)}
+.stat-band{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1100px;margin:0 auto 54px;text-align:center}
+.stat-band .n{font-family:var(--serif);font-weight:700;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1}
+.stat-band .l{margin-top:8px}
+.fcols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px;max-width:1100px;margin:0 auto}
+.fcols h3{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.25rem;margin:0 0 12px}
+.fcols p,.fcols li{color:var(--ink2);font-size:.92rem}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.fcols a{color:var(--ink2);text-decoration:none;display:inline-flex;align-items:center;min-height:34px}
+.fcols a:hover{color:var(--amber)}
+.fine{max-width:1100px;margin:44px auto 0;border-top:1px solid var(--line);padding-top:18px;color:var(--ink3);font-size:.8rem;display:grid;gap:5px}
+@media(max-width:760px){.stat-band{grid-template-columns:1fr 1fr}.fcols{grid-template-columns:1fr}}
+
+/* ---------- sheets ---------- */
+.sheet{position:fixed;inset:0;z-index:90;display:none}
 .sheet.open{display:block}
-.sheet-bg{position:absolute;inset:0;background:rgba(16,8,2,.6)}
-.sheet-panel{position:absolute;top:0;right:0;height:100%;width:min(440px,100%);background:var(--bg);color:var(--ink);overflow-y:auto;padding:22px 20px 30px;box-shadow:-12px 0 40px rgba(0,0,0,.3)}
-.sheet-panel.wide{width:min(760px,100%)}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.sheet-head h2{font-size:1.45rem;font-weight:800}
-.x-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.15rem;color:var(--ink);flex:none}
-.cart-line{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.sheet-bg{position:absolute;inset:0;background:rgba(4,4,8,.72)}
+.sheet-panel{position:absolute;top:0;right:0;height:100%;width:min(450px,100%);background:var(--panel);color:var(--ink);overflow-y:auto;padding:24px 22px 34px;border-left:1px solid var(--line)}
+.sheet-panel.wide{width:min(780px,100%)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.sheet-head h2{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.6rem;margin:0}
+.x-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:transparent;font-size:1.1rem;color:var(--ink);flex:none}
+.cart-line{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:13px 2px}
 .cart-line .grow{flex:1}
-.cart-line .nm{font-weight:700}
-.cart-line .pr{color:var(--ink2);font-size:.88rem}
+.cart-line .nm{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.08rem}
+.cart-line .pr{color:var(--ink2);font-size:.85rem}
 .mini-qty{display:flex;align-items:center;gap:4px}
-.mini-qty button{width:38px;height:38px;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);font-weight:800;color:var(--ink)}
-.totals{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px;display:grid;gap:6px}
+.mini-qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:transparent;font-weight:700;color:var(--ink)}
+.totals{margin-top:18px;padding-top:14px;display:grid;gap:6px}
 .totals .row{display:flex;justify-content:space-between;font-weight:600}
-.totals .grand{font-size:1.15rem;font-weight:800}
+.totals .grand{font-family:var(--serif);font-size:1.25rem;font-weight:700}
 .field{margin-bottom:14px}
-.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:12px;font:inherit;min-height:48px}
+.field label{display:block;font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:10px;padding:12px;font:inherit;min-height:48px}
 .field textarea{min-height:76px;resize:vertical}
-.empty{border:1px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--ink2)}
+.empty{border:1px dashed var(--line2);border-radius:12px;padding:26px;text-align:center;color:var(--ink2);font-family:var(--serif);font-style:italic;font-size:1.05rem}
 .notice{border-radius:12px;padding:14px 16px;font-weight:600;margin-bottom:14px}
-.notice-green{background:#E4F3E8;border:1px solid #9ED3AE;color:#14532D}
-@media (prefers-color-scheme: dark){.notice-green{background:#14301D;border-color:#2C5B3A;color:#A9E5BC}}
-.notice-amber{background:#FDF0D3;border:1px solid #EBCB7E;color:#6B4A05}
-@media (prefers-color-scheme: dark){.notice-amber{background:#33250A;border-color:#6B5316;color:#F3D98B}}
-.status-pill{display:inline-block;border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:800}
-.st-received{background:#FDE8D8;color:#8A4A12}
-.st-preparing{background:#FFF0BF;color:#7A5B00}
-.st-ready{background:#D9F2DF;color:#14532D}
-.st-done{background:var(--surface2);color:var(--ink2)}
-@media (prefers-color-scheme: dark){.st-received{background:#3A2410;color:#F5B97E}.st-preparing{background:#3A3008;color:#F3D98B}.st-ready{background:#14301D;color:#A9E5BC}}
-.order-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.notice-green{background:#12301d;border:1px solid #2c5b3a;color:#a9e5bc}
+.status-pill{display:inline-block;border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700}
+.st-received{background:#3a2410;color:#f5b97e}
+.st-preparing{background:#3a3008;color:#f3d98b}
+.st-ready{background:#14301d;color:#a9e5bc}
+.st-done{background:#22222e;color:var(--ink2)}
+.order-card{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--bg)}
 .order-card .meta{color:var(--ink2);font-size:.88rem}
 .progress{display:flex;gap:6px;margin:12px 0 4px}
-.progress i{flex:1;height:7px;border-radius:99px;background:var(--line)}
-.progress i.on{background:var(--green)}
+.progress i{flex:1;height:6px;border-radius:99px;background:#26262f}
+.progress i.on{background:var(--orange)}
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
-.stat b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem}
-.stat span{font-size:.8rem;color:var(--ink2);font-weight:700}
-.toast{position:fixed;left:50%;bottom:22px;opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s;transform:translateX(-50%) translateY(80px);background:var(--dark);color:#FFF3DF;border-radius:999px;padding:12px 22px;font-weight:700;z-index:120;transition:transform .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.stat{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;background:var(--bg)}
+.stat b{display:block;font-family:var(--serif);font-size:1.5rem}
+.stat span{font-size:.78rem;color:var(--ink2);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);padding:12px 22px;font-weight:700;text-decoration:none;min-height:48px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{border-color:var(--orange);color:var(--amber)}
+.btn-org{background:var(--orange);border-color:var(--orange);color:#180b01}
+.btn-org:hover{background:var(--amber);color:#180b01}
+.toast{position:fixed;left:50%;bottom:22px;opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s;transform:translateX(-50%) translateY(80px);background:#f4efe4;color:#14100a;border-radius:999px;padding:12px 22px;font-weight:600;z-index:120;box-shadow:0 16px 40px rgba(0,0,0,.5);max-width:92vw;text-align:center;font-size:.92rem}
 .toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
-.tilt{transform-style:preserve-3d;will-change:transform}
 .hidden{display:none!important}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap hbar">
-    <a class="logo" href="#top">GOTO<span>@</span>SILOG</a>
-    <nav class="hnav" aria-label="Main">
-      <a class="btn btn-ghost" href="#menu">Menu</a>
-      <button class="btn" id="myOrdersBtn" type="button">My Orders</button>
-      <a class="btn" href="tel:+18188100200">Call</a>
-      <button class="btn btn-red" id="cartBtn" type="button">Cart <span class="cart-count" id="cartCount">0</span></button>
-    </nav>
-  </div>
+<header class="topbar">
+  <a class="wordmark" href="#top">GOTO<b>@</b>SILOG</a>
+  <nav class="topnav" aria-label="Main">
+    <a class="hideM" href="#menu">Menu</a>
+    <button id="myOrdersBtn" type="button">My Orders</button>
+    <a class="hideS" href="tel:+18188100200">Call</a>
+    <button class="cartbtn" id="cartBtn" type="button">Cart <span class="cart-count" id="cartCount">0</span></button>
+  </nav>
 </header>
 
 <main id="top">
-  <!-- HERO -->
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">Panorama City · Filipino all-day breakfast</span>
-        <h1>Silog plates,<br>sizzling &amp; steaming,<br><em>all day long.</em></h1>
-        <p class="lede">GOTO@SILOG serves the classics the way home does — garlic fried rice, a fried egg, and your pick of tapa, tocino, bangus or longganisa — plus goto, arroz caldo and Chef Jun's sizzling specials.</p>
-        <div class="hero-cta">
-          <a class="btn btn-red" href="#menu">Order for Pickup</a>
-          <a class="btn" href="tel:+18188100200" style="background:transparent;color:#FFF3DF;border-color:#4A2F16">(818) 810-0200</a>
-        </div>
-        <div class="hero-facts">
-          <span class="fact"><span class="stars">★★★★★</span> <b>4.6</b> · 241 Google reviews</span>
-          <span class="fact">14650 Roscoe Blvd</span>
-          <span class="fact">Chef <b>Lamberto “Jun” Reyes</b></span>
-        </div>
+
+  <!-- 1 · PINNED DISH SHOWCASE -->
+  <div class="show-track" id="showTrack">
+    <div class="show-stage" id="showStage"><!-- dish layers built by script --></div>
+  </div>
+
+  <!-- 2 · MARQUEE -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-inner" id="marqueeInner"></div></div>
+
+  <!-- 3 · STORY -->
+  <section class="story">
+    <span class="label">The house · Panorama City</span>
+    <p>Every plate starts the night before. The tapa rests in its marinade <img class="inline-img" src="assets/marinate.jpg" alt="Beef tapa marinating">, the tocino cures sweet, and yesterday's rice wakes up as <em>sinangag</em> <img class="inline-img" src="assets/sinangag.jpg" alt="Sinangag garlic fried rice"> in garlic oil. Then the kawali does its work — bangus fried crisp <img class="inline-img" src="assets/bangsilog.jpg" alt="Bangsilog plate">, longganisa split and caramelised <img class="inline-img" src="assets/longsilog.webp" alt="Longsilog plate">, a fried egg on every silog, and calamansi <img class="inline-img" src="assets/calamansi.webp" alt="Calamansi"> on the side. Behind the counter is Chef Lamberto “Jun” Reyes, cooking the food he grew up with: goto simmered the slow way <img class="inline-img" src="assets/goto.jpg" alt="Goto, beef tripe rice porridge">, sisig chopped and served still crackling.</p>
+  </section>
+
+  <!-- 4 · PROCESS STRIP -->
+  <div class="proc-track" id="procTrack">
+    <div class="proc-stage">
+      <div class="proc-head">
+        <span class="label">The silog process</span>
+        <h2>Four steps,<br>every <em class="acc">single</em> plate.</h2>
       </div>
-      <div>
-        <div id="plate3d" aria-label="Interactive 3D silog plate — drag to spin">
-          <div class="plate-fallback" id="plateFallback"><img src="assets/tapsilog.jpg" alt="Tapsilog plate with beef tapa, garlic rice and fried egg"></div>
-        </div>
-        <p class="plate-caption">The Tapsilog, in 3D — drag the plate to spin it</p>
+      <div class="proc-strip" id="procStrip">
+        <div class="proc-card"><div class="ph"><img src="assets/marinate.jpg" alt="Beef tapa resting in marinade" loading="lazy"></div><div class="pn"><b>01</b>Marinate</div><p>Tapa and tocino rest overnight in their marinades.</p></div>
+        <div class="proc-card"><div class="ph"><img src="assets/fry.jpg" alt="Oil heating in the kawali" loading="lazy"></div><div class="pn"><b>02</b>Fry</div><p>The kawali comes up to heat; bangus, chicken and pata go in.</p></div>
+        <div class="proc-card"><div class="ph"><img src="assets/sinangag.jpg" alt="Sinangag garlic fried rice" loading="lazy"></div><div class="pn"><b>03</b>Garlic rice</div><p>Yesterday's rice, woken up in garlic oil until it crackles.</p></div>
+        <div class="proc-card"><div class="ph"><img src="assets/tapsilog.jpg" alt="Finished tapsilog plate" loading="lazy"></div><div class="pn"><b>04</b>Plate</div><p>Sinangag, a fried egg, your protein — that's a silog.</p></div>
       </div>
     </div>
   </div>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker-inner" id="tickerInner"></div></div>
+  <!-- 5 · PHOTO-FILLED WORD -->
+  <div class="interlude"><div class="big" id="interludeWord">SILOG</div></div>
 
-  <!-- MENU -->
-  <section id="menu">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>The menu</h2>
-          <p class="sec-sub">Every silog comes with garlic fried rice (sinangag) and a fried egg (itlog) — that's the whole idea. Add to your cart and pick up at the counter.</p>
-        </div>
-        <button class="btn btn-dark" id="cartBtn2" type="button">View Cart · <span id="cartTotalLabel">$0.00</span></button>
-      </div>
-      <div class="tabs" role="tablist" id="menuTabs"></div>
-      <div class="menu-grid" id="menuGrid"></div>
+  <!-- 6 · FULL-BLEED EXPLODED DISH -->
+  <figure class="fullbleed" style="margin:0">
+    <img id="bleedImg" src="assets/sisig.webp" alt="Sizzling sisig spread across a hot cast-iron plate" loading="lazy">
+    <figcaption>Sizzling sisig — chopped, crackling, finished with calamansi.</figcaption>
+  </figure>
+
+  <!-- 7a · STICKY LIST — ANATOMY -->
+  <section class="sticky-sec">
+    <div class="sticky-left">
+      <span class="label">Anatomy of a silog</span>
+      <h2>Garlic, egg,<br><em class="acc">calamansi.</em></h2>
+      <div class="ph"><img src="assets/sinangag.jpg" alt="Sinangag garlic fried rice" loading="lazy"></div>
+    </div>
+    <div class="dlist">
+      <div class="drow"><span class="nm">Sinangag</span><span class="dots"></span><span class="vl">garlic fried rice — on every plate</span></div>
+      <div class="drow"><span class="nm">Itlog</span><span class="dots"></span><span class="vl">a fried egg, always</span></div>
+      <div class="drow"><span class="nm">Tapa</span><span class="dots"></span><span class="vl">beef, marinated overnight</span></div>
+      <div class="drow"><span class="nm">Tocino</span><span class="dots"></span><span class="vl">sweet cured pork</span></div>
+      <div class="drow"><span class="nm">Longganisa</span><span class="dots"></span><span class="vl">garlicky sausage, caramelised</span></div>
+      <div class="drow"><span class="nm">Bangus</span><span class="dots"></span><span class="vl">milkfish, fried crisp</span></div>
+      <div class="drow"><span class="nm">Calamansi</span><span class="dots"></span><span class="vl">squeezed over everything</span></div>
+      <div class="drow"><span class="nm">Garlic</span><span class="dots"></span><span class="vl">toasted, and plenty of it</span></div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section style="padding-top:0">
-    <div class="wrap">
-      <h2 style="font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;margin-bottom:18px">Pickup in three steps</h2>
-      <div class="steps">
-        <div class="step"><div class="num">01</div><h3>Build your plate</h3><p>Pick your silogs, goto and extras from the menu above and add them to the cart.</p></div>
-        <div class="step"><div class="num">02</div><h3>Send the order</h3><p>Add your name and phone, place the order, and keep the reference number you get back.</p></div>
-        <div class="step"><div class="num">03</div><h3>Watch it get ready</h3><p>Follow your order under “My Orders” — when it says Ready, head to 14650 Roscoe Blvd and pay at the counter.</p></div>
-      </div>
+  <!-- 7b · STICKY LIST — FOR THE TABLE -->
+  <section class="sticky-sec" style="padding-top:0">
+    <div class="sticky-left">
+      <span class="label">From the specials</span>
+      <h2>Made for the<br><em class="acc">whole</em> table.</h2>
+      <div class="ph"><img src="assets/pata.jpg" alt="Crispy pata — deep-fried pork leg" loading="lazy"></div>
+    </div>
+    <div class="dlist" id="shareList"></div>
+  </section>
+
+  <!-- 8 · THE MENU -->
+  <section class="menu-sec" id="menu">
+    <div class="menu-head">
+      <span class="label">GOTO@SILOG · Panorama City</span>
+      <h2>The <em class="acc">menu</em></h2>
+      <p>Every silog comes with garlic fried rice (sinangag) and a fried egg (itlog) — that's the whole idea. Add to your cart and pick up at the counter, 14650 Roscoe Blvd.</p>
+    </div>
+    <div id="menuList"></div>
+    <div class="menu-cta">
+      <button class="pill" id="cartBtn2" type="button">Order for Pickup</button>
+      <span class="tot">Cart total · <span id="cartTotalLabel">$0.00</span> — pay at the counter</span>
+    </div>
+  </section>
+  <img id="hoverThumb" alt="" aria-hidden="true">
+
+  <!-- 8b · WHOLE-MENU BOARD -->
+  <div class="board-wrap">
+    <div class="board" id="board">
+      <h3>All twenty-nine, one board.</h3>
+      <div class="board-cols" id="boardCols"></div>
+    </div>
+  </div>
+
+  <!-- 9 · FIRE / STAT -->
+  <section class="fire-sec" id="fireSec">
+    <div>
+      <span class="label">Rated by the neighbourhood</span>
+      <h2>Fire does<br>the <em class="acc">talking.</em></h2>
+      <p>A small Panorama City kitchen with a big following — sisig served still crackling on the plate, crispy pata fried until the skin shatters, and silogs all day long under Chef Jun.</p>
+      <div class="ph"><img src="assets/fire.jpg" alt="Skewers grilling over open charcoal flames" loading="lazy"></div>
+    </div>
+    <div>
+      <div class="bignum">4.6</div>
+      <div class="bignum-cap label">Stars · 241 Google reviews</div>
     </div>
   </section>
 
-  <!-- ABOUT + VISIT -->
-  <section style="padding-top:0">
-    <div class="wrap split">
-      <div class="about-img"><img src="assets/sisig.webp" alt="Sizzling sisig served on a hot cast-iron plate" loading="lazy"></div>
-      <div>
-        <h2 style="font-size:clamp(1.7rem,4vw,2.3rem);font-weight:800;margin-bottom:12px">Chef Jun's kitchen</h2>
-        <p style="color:var(--ink2);margin:0 0 14px">Behind the counter is Chef Lamberto “Jun” Reyes, cooking the food he grew up with: goto simmered the slow way, sisig chopped and served still crackling on the plate, and crispy pata fried until the skin shatters. It's a small Panorama City kitchen with a big following — 4.6 stars across 241 Google reviews.</p>
-        <p style="color:var(--ink2);margin:0 0 20px">Planning a party? Their printed menu says it plainly — “We Accept Catering For All Occasions.” Call the shop to arrange it.</p>
-        <div class="visit-card">
-          <dl>
-            <div><dt>Find us</dt><dd>14650 Roscoe Blvd, Panorama City, Los Angeles, CA 91402</dd></div>
-            <div><dt>Call the shop</dt><dd><a href="tel:+18188100200">(818) 810-0200</a></dd></div>
-            <div><dt>Mobile</dt><dd><a href="tel:+18188357969">(818) 835-7969</a></dd></div>
-            <div><dt>Directions</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=GOTO%40SILOG+14650+Roscoe+Blvd+Panorama+City+CA" target="_blank" rel="noopener">Open in Google Maps</a></dd></div>
-          </dl>
-        </div>
-      </div>
+  <!-- 10 · THREE CARDS -->
+  <section class="trio">
+    <div class="trio-row" id="trioRow">
+      <div class="tcard"><div class="ph"><img src="assets/sisig.webp" alt="Sizzling sisig on a hot plate" loading="lazy"></div><div class="tn"><span class="nm">Sizzling Sisig</span><span class="dots"></span><span class="pr">$21.99</span><button class="mini-add" type="button" data-add="sisig" aria-label="Add Sizzling Sisig">+</button></div></div>
+      <div class="tcard"><div class="ph"><img src="assets/pata.jpg" alt="Crispy pata" loading="lazy"></div><div class="tn"><span class="nm">Crispy Pata</span><span class="dots"></span><span class="pr">$34.99</span><button class="mini-add" type="button" data-add="pata" aria-label="Add Crispy Pata">+</button></div></div>
+      <div class="tcard"><div class="ph"><img src="assets/halo.jpg" alt="Halo-halo dessert" loading="lazy"></div><div class="tn"><span class="nm">Halo-Halo</span><span class="dots"></span><span class="pr">$13.99</span><button class="mini-add" type="button" data-add="halo" aria-label="Add Halo-Halo">+</button></div></div>
     </div>
+  </section>
+
+  <!-- 11 · LIQUID WIPE + MANIFESTO -->
+  <div class="wipe-sec" id="wipeSec">
+    <div class="wipe-blob b1" id="wipeB1"></div>
+    <div class="wipe-blob b2" id="wipeB2"></div>
+    <div class="manifesto">
+      <span class="l1">Sinangag.</span>
+      <span class="l2">Itlog.</span>
+      <span class="l3">Ulam.</span>
+    </div>
+    <img class="floaty" data-fy="0" src="assets/tapsilog.jpg" alt="" style="left:6vw;top:12vh">
+    <img class="floaty" data-fy="1" src="assets/lumpia.webp" alt="" style="right:7vw;top:20vh">
+    <img class="floaty" data-fy="2" src="assets/calamansi.webp" alt="" style="left:10vw;bottom:10vh">
+    <img class="floaty" data-fy="3" src="assets/goto.jpg" alt="" style="right:10vw;bottom:14vh">
+  </div>
+
+  <!-- 12 · CLOSING -->
+  <section class="closing">
+    <p class="small">Every silog comes with garlic fried rice and a fried egg — that's the whole idea.</p>
+    <h2>Kain <em class="acc">na.</em></h2>
+    <p class="sub">14650 Roscoe Blvd, Panorama City — order ahead and pick up at the counter, or call the shop on <a href="tel:+18188100200">(818) 810-0200</a>.</p>
+    <p style="margin-top:26px"><button class="pill" id="cartBtn3" type="button">Order for Pickup</button></p>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <h3>GOTO@SILOG</h3>
-        <p>Filipino silog house in Panorama City — all-day breakfast plates, goto and arroz caldo, sizzling specials and halo-halo, by Chef Lamberto “Jun” Reyes.</p>
-      </div>
-      <div>
-        <h3>Visit</h3>
-        <ul>
-          <li>14650 Roscoe Blvd<br>Panorama City, Los Angeles</li>
-          <li><a href="tel:+18188100200">(818) 810-0200</a></li>
-          <li><a href="tel:+18188357969">(818) 835-7969</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Quick links</h3>
-        <ul>
-          <li><a href="#menu">Menu &amp; ordering</a></li>
-          <li><a href="#" id="myOrdersLink">My Orders</a></li>
-          <li><a href="#" id="ownerLink">Owner Sign-In</a></li>
-        </ul>
-      </div>
+  <div class="stat-band">
+    <div><div class="n">29</div><div class="l label">Dishes on the menu</div></div>
+    <div><div class="n">4.6</div><div class="l label">Google stars</div></div>
+    <div><div class="n">241</div><div class="l label">Google reviews</div></div>
+    <div><div class="n">8</div><div class="l label">Signature plates</div></div>
+  </div>
+  <div class="fcols">
+    <div>
+      <h3>GOTO@SILOG</h3>
+      <p>Filipino silog house in Panorama City — all-day breakfast plates, goto and arroz caldo, sizzling specials and halo-halo, by Chef Lamberto “Jun” Reyes.</p>
+      <p>Planning a party? “We Accept Catering For All Occasions” — call the shop to arrange it.</p>
     </div>
-    <div class="fine">
-      <span>Menu items and prices from GOTO@SILOG's public Uber Eats listing, checked November 2026. In-store prices may differ.</span>
-      <span>Demo website — design modelled on Jollibee USA (jollibeefoods.com), the best-in-class Filipino restaurant site studied for this build: hero dish up front, popular-items grid, one clear order action throughout.</span>
+    <div>
+      <h3>Visit</h3>
+      <ul>
+        <li>14650 Roscoe Blvd<br>Panorama City, Los Angeles, CA 91402</li>
+        <li><a href="tel:+18188100200">(818) 810-0200</a></li>
+        <li><a href="tel:+18188357969">(818) 835-7969</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=GOTO%40SILOG+14650+Roscoe+Blvd+Panorama+City+CA" target="_blank" rel="noopener">Open in Google Maps</a></li>
+      </ul>
     </div>
+    <div>
+      <h3>Quick links</h3>
+      <ul>
+        <li><a href="#menu">Menu &amp; ordering</a></li>
+        <li><a href="#" id="myOrdersLink">My Orders</a></li>
+        <li><a href="#" id="ownerLink">Owner Sign-In</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fine">
+    <span>Menu items and prices from GOTO@SILOG's public Uber Eats listing, checked November 2026. In-store prices may differ.</span>
   </div>
 </footer>
 
@@ -310,7 +476,7 @@ footer ul a{display:inline-flex;align-items:center;min-height:32px}
         <div class="row grand"><span>Subtotal</span><span id="subTotal">$0.00</span></div>
         <div class="row" style="color:var(--ink2);font-size:.88rem"><span>Pay at the counter when you pick up.</span></div>
       </div>
-      <button class="btn btn-red" id="toCheckout" style="width:100%;margin-top:18px" type="button">Continue to Pickup Details</button>
+      <button class="btn btn-org" id="toCheckout" style="width:100%;margin-top:18px" type="button">Continue to Pickup Details</button>
     </div>
     <div id="checkoutView" class="hidden">
       <form id="checkoutForm">
@@ -320,19 +486,19 @@ footer ul a{display:inline-flex;align-items:center;min-height:32px}
           <select id="coTime"><option>As soon as possible</option><option>In 30 minutes</option><option>In 1 hour</option><option>In 2 hours</option></select></div>
         <div class="field"><label for="coNotes">Notes for the kitchen (optional)</label><textarea id="coNotes" placeholder="Extra garlic rice, sauce on the side…"></textarea></div>
         <div class="totals"><div class="row grand"><span>Total due at pickup</span><span id="coTotal">$0.00</span></div></div>
-        <button class="btn btn-red" style="width:100%;margin-top:16px" type="submit">Place Order</button>
+        <button class="btn btn-org" style="width:100%;margin-top:16px" type="submit">Place Order</button>
         <button class="btn" id="backToCart" style="width:100%;margin-top:10px" type="button">Back to Cart</button>
       </form>
     </div>
     <div id="confirmView" class="hidden">
       <div class="notice notice-green">Order placed — the kitchen has it. Show your reference at the counter.</div>
       <div class="order-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b id="confRef" style="font-size:1.2rem"></b><span class="status-pill st-received">Received</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b id="confRef" style="font-family:var(--serif);font-size:1.25rem"></b><span class="status-pill st-received">Received</span></div>
         <p class="meta" id="confMeta"></p>
         <div id="confItems"></div>
         <div class="totals"><div class="row grand"><span>Due at pickup</span><span id="confTotal"></span></div></div>
       </div>
-      <button class="btn btn-dark" id="confTrack" style="width:100%" type="button">Track in My Orders</button>
+      <button class="btn btn-org" id="confTrack" style="width:100%" type="button">Track in My Orders</button>
       <button class="btn" data-close="cartSheet" style="width:100%;margin-top:10px" type="button">Done</button>
     </div>
   </div>
@@ -355,8 +521,8 @@ footer ul a{display:inline-flex;align-items:center;min-height:32px}
     <div class="sheet-head"><h2>Owner Sign-In</h2><button class="x-btn" data-close="ownerSheet" aria-label="Close">✕</button></div>
     <form id="ownerForm">
       <div class="field"><label for="ownerCode">Access code</label><input id="ownerCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter owner code"></div>
-      <p id="ownerErr" class="hidden" style="color:var(--red);font-weight:700;margin:0 0 12px">That code doesn't match. Try again.</p>
-      <button class="btn btn-red" style="width:100%" type="submit">Open Dashboard</button>
+      <p id="ownerErr" class="hidden" style="color:#ff7a4d;font-weight:700;margin:0 0 12px">That code doesn't match. Try again.</p>
+      <button class="btn btn-org" style="width:100%" type="submit">Open Dashboard</button>
     </form>
   </div>
 </div>
@@ -371,15 +537,15 @@ footer ul a{display:inline-flex;align-items:center;min-height:32px}
       <div class="stat"><b id="statItems">0</b><span>Items ordered</span></div>
       <div class="stat"><b id="statRevenue">$0.00</b><span>Order value</span></div>
     </div>
-    <h3 style="margin:0 0 12px;font-size:1.15rem">Incoming orders</h3>
+    <h3 style="margin:0 0 12px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.3rem">Incoming orders</h3>
     <div id="dashOrders"></div>
     <div id="dashEmpty" class="empty">No orders yet. Orders placed on this site appear here in real time.</div>
-    <h3 style="margin:24px 0 12px;font-size:1.15rem">Change Owner Access Code</h3>
-    <form id="changeCodeForm" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px">
+    <h3 style="margin:24px 0 12px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.3rem">Change Owner Access Code</h3>
+    <form id="changeCodeForm" style="border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)">
       <div class="field"><label for="ccCurrent">Current code</label><input id="ccCurrent" type="password" inputmode="numeric" autocomplete="off"></div>
       <div class="field"><label for="ccNew">New code (at least 4 characters)</label><input id="ccNew" type="password" autocomplete="off"></div>
       <p id="ccMsg" class="hidden" style="font-weight:700;margin:0 0 12px"></p>
-      <button class="btn btn-dark" type="submit">Update Code</button>
+      <button class="btn" type="submit">Update Code</button>
     </form>
     <button class="btn" id="signOut" style="width:100%;margin-top:16px" type="button">Sign Out</button>
   </div>
@@ -391,25 +557,25 @@ footer ul a{display:inline-flex;align-items:center;min-height:32px}
 /* ---------- DATA (prices: GOTO@SILOG Uber Eats listing, checked Nov 2026) ---------- */
 var MENU=[
  {id:'tapsilog',name:'Tapsilog',price:15.99,cat:'silog',img:'assets/tapsilog.jpg',alt:'Tapsilog plate with beef tapa, garlic rice and fried egg',desc:'Tender beef tapa with garlic fried rice and a fried egg. The #1 most-liked plate in the house.',tag:'Most liked'},
- {id:'tocilog',name:'Tocilog',price:15.99,cat:'silog',desc:'Sweet cured tocino with garlic fried rice and egg.'},
- {id:'bangsilog',name:'Bangsilog',price:17.99,cat:'silog',desc:'Bangus (milkfish), marinated and fried, with garlic rice and egg.'},
- {id:'longsilog',name:'Longsilog',price:15.99,cat:'silog',desc:'Longganisa sausage with garlic rice and a sunny egg.'},
- {id:'chicksilog',name:'Chicksilog',price:17.99,cat:'silog',desc:'Fried chicken with garlic rice and egg.'},
+ {id:'tocilog',name:'Tocilog',price:15.99,cat:'silog',img:'assets/tocilog.webp',alt:'Tocilog plate with sweet cured tocino, garlic rice and fried egg',desc:'Sweet cured tocino with garlic fried rice and egg.'},
+ {id:'bangsilog',name:'Bangsilog',price:17.99,cat:'silog',img:'assets/bangsilog.jpg',alt:'Bangsilog plate with fried bangus, garlic rice and eggs',desc:'Bangus (milkfish), marinated and fried, with garlic rice and egg.'},
+ {id:'longsilog',name:'Longsilog',price:15.99,cat:'silog',img:'assets/longsilog.webp',alt:'Longsilog plate with longganisa, garlic rice and fried eggs',desc:'Longganisa sausage with garlic rice and a sunny egg.'},
+ {id:'chicksilog',name:'Chicksilog',price:17.99,cat:'silog',img:'assets/chicken.webp',alt:'Chicksilog plate with fried chicken, garlic rice and egg',desc:'Fried chicken with garlic rice and egg.'},
  {id:'hotsilog',name:'Hotsilog',price:15.99,cat:'silog',desc:'Filipino hotdog with garlic rice and egg.'},
  {id:'spamsilog',name:'Spamsilog',price:15.99,cat:'silog',desc:'Spam slices, garlic rice and egg — the comfort classic.'},
- {id:'goto',name:'Goto',price:11.99,cat:'favorites',desc:'The namesake bowl: slow-simmered beef tripe rice porridge with ginger and garlic.'},
+ {id:'goto',name:'Goto',price:11.99,cat:'favorites',img:'assets/goto.jpg',alt:'Goto — beef tripe rice porridge with garlic and calamansi',desc:'The namesake bowl: slow-simmered beef tripe rice porridge with ginger and garlic.'},
  {id:'goto-tokwa',name:"Goto with Tokwa't Baboy",price:14.99,cat:'favorites',desc:'Goto topped with fried tofu and pork.'},
- {id:'arroz',name:'Arroz Caldo',price:11.99,cat:'favorites',desc:'Chicken rice porridge with ginger, garlic and a squeeze of calamansi.'},
+ {id:'arroz',name:'Arroz Caldo',price:11.99,cat:'favorites',img:'assets/arroz.jpg',alt:'Arroz caldo chicken rice porridge',desc:'Chicken rice porridge with ginger, garlic and a squeeze of calamansi.'},
  {id:'arroz-tokwa',name:"Arroz Caldo with Tokwa't Baboy",price:14.99,cat:'favorites',desc:'Arroz caldo served with tokwa\'t baboy on the side.'},
- {id:'lumpia',name:'Lumpia (12 pcs)',price:12.99,cat:'favorites',desc:'Crisp fried rolls, made for sharing — or not.'},
- {id:'canton',name:'Canton Guisado',price:16.99,cat:'favorites',desc:'Stir-fried canton noodles with vegetables and meat.'},
+ {id:'lumpia',name:'Lumpia (12 pcs)',price:12.99,cat:'favorites',img:'assets/lumpia.webp',alt:'Lumpia shanghai on a banana leaf',desc:'Crisp fried rolls, made for sharing — or not.'},
+ {id:'canton',name:'Canton Guisado',price:16.99,cat:'favorites',img:'assets/canton.webp',alt:'Canton guisado stir-fried noodles',desc:'Stir-fried canton noodles with vegetables and meat.'},
  {id:'tokwa',name:"Tokwa't Baboy",price:11.99,cat:'favorites',desc:'Fried tofu and pork in a soy-vinegar dressing with onions.'},
  {id:'sisig',name:'Sizzling Sisig',price:21.99,cat:'special',img:'assets/sisig.webp',alt:'Sizzling sisig on a hot cast-iron plate',desc:'Chopped pork, onions and chili on a crackling hot plate, finished with calamansi.',tag:"Chef's special"},
  {id:'pata',name:'Crispy Pata',price:34.99,cat:'special',img:'assets/pata.jpg',alt:'Crispy pata — deep-fried pork leg with dipping sauce',desc:'Whole pork leg fried until the skin shatters. Built for the table to share.',tag:'For sharing'},
- {id:'bulalo',name:'Bulalo',price:31.99,cat:'special',desc:'Beef shank and marrow soup with corn and greens.'},
- {id:'chicken',name:'Crispy 1/2 Chicken',price:18.99,cat:'special',desc:'Half chicken fried golden and crisp.'},
- {id:'liempo',name:'Sizzling Binagoongang Liempo',price:21.99,cat:'special',desc:'Pork belly in shrimp paste, served sizzling.'},
- {id:'pinakbet',name:'Pinakbet',price:18.99,cat:'special',desc:'Ilocano vegetables stewed in shrimp paste.'},
+ {id:'bulalo',name:'Bulalo',price:31.99,cat:'special',img:'assets/bulalo.jpg',alt:'Bulalo beef shank and marrow soup',desc:'Beef shank and marrow soup with corn and greens.'},
+ {id:'chicken',name:'Crispy 1/2 Chicken',price:18.99,cat:'special',img:'assets/chicken.webp',alt:'Crispy fried chicken plate',desc:'Half chicken fried golden and crisp.'},
+ {id:'liempo',name:'Sizzling Binagoongang Liempo',price:21.99,cat:'special',img:'assets/liempo.jpg',alt:'Crispy pork belly slices with dipping sauce',desc:'Pork belly in shrimp paste, served sizzling.'},
+ {id:'pinakbet',name:'Pinakbet',price:18.99,cat:'special',img:'assets/pinakbet.jpg',alt:'Pinakbet Ilocano vegetable stew',desc:'Ilocano vegetables stewed in shrimp paste.'},
  {id:'halo',name:'Halo-Halo',price:13.99,cat:'dessert',img:'assets/halo.jpg',alt:'Halo-halo shaved ice dessert with ube ice cream',desc:'Shaved ice, sweet beans, jellies and ube ice cream — mix it all up.',tag:'Finisher'},
  {id:'thai',name:'Thai Iced Tea',price:7.99,cat:'dessert',desc:'Sweet, creamy and cold.'},
  {id:'mango',name:'Mango Juice',price:8.49,cat:'dessert',desc:'Chilled mango juice.'},
@@ -420,76 +586,142 @@ var MENU=[
  {id:'xegg2',name:'Extra Egg (2 pcs)',price:3.49,cat:'extras',desc:'Two more fried eggs.'},
  {id:'xtapa',name:'Extra Tapa',price:9.49,cat:'extras',desc:'An extra serving of beef tapa.'}
 ];
-var CATS=[['all','Everything'],['silog','Silogs — All Day'],['favorites','All-Time Favorites'],['special',"Chef's Specials"],['dessert','Desserts & Drinks'],['extras','Extras']];
+var CATS=[['silog','Silogs — All Day'],['favorites','All-Time Favorites'],['special',"Chef's Specials"],['dessert','Desserts & Drinks'],['extras','Extras']];
 var byId={}; MENU.forEach(function(m){byId[m.id]=m});
 function money(n){return '$'+n.toFixed(2)}
+
+/* ---------- SHOWCASE DATA ---------- */
+var SHOWCASE=[
+ {id:'tapsilog',lines:['Tapa','silog'],word:'TAPA',g1:'#f7e3bb',g2:'#e8a06a',chips:['assets/marinate.jpg','assets/sinangag.jpg','assets/calamansi.webp']},
+ {id:'tocilog',lines:['Tocino','silog'],word:'TOCINO',g1:'#ffd9c2',g2:'#e2603f',chips:['assets/liempo.jpg','assets/sinangag.jpg','assets/calamansi.webp']},
+ {id:'bangsilog',lines:['Bangus','silog'],word:'BANGUS',g1:'#dfe9f5',g2:'#9db8d9',chips:['assets/calamansi.webp','assets/sinangag.jpg','assets/tapsilog.jpg']},
+ {id:'longsilog',lines:['Longganisa','silog'],word:'LONGGANISA',long:true,g1:'#f6dfae',g2:'#d97b3f',chips:['assets/liempo.jpg','assets/sinangag.jpg','assets/calamansi.webp']},
+ {id:'goto',lines:['Goto'],word:'GOTO',g1:'#f3ead2',g2:'#cdb271',chips:['assets/calamansi.webp','assets/arroz.jpg','assets/goto.jpg']},
+ {id:'sisig',lines:['Sizzling','Sisig'],word:'SISIG',g1:'#ffd2a8',g2:'#e2542a',chips:['assets/calamansi.webp','assets/fire.jpg','assets/liempo.jpg']},
+ {id:'pata',lines:['Crispy','Pata'],word:'PATA',g1:'#f7e3bb',g2:'#c98d2e',chips:['assets/fire.jpg','assets/liempo.jpg','assets/calamansi.webp']},
+ {id:'halo',lines:['Halo','Halo'],word:'HALO',g1:'#e6d9ff',g2:'#a678e8',chips:['assets/halo.jpg','assets/calamansi.webp','assets/halo.jpg']}
+];
+var SLOTS=[{x:-.66,y:-.36,r:-8},{x:.62,y:-.44,r:7},{x:-.58,y:.42,r:6},{x:.66,y:.34,r:-6}];
 
 /* ---------- STATE (in-memory for this visit only) ---------- */
 var cart={}; var orders=[]; var orderSeq=0;
 var OWNER_HASH='03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
 var STATUSES=['Received','Preparing','Ready for Pickup','Picked Up'];
 var STCLASS=['st-received','st-preparing','st-ready','st-done'];
+var REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- TICKER ---------- */
-(function(){var words='TAPSILOG • TOCILOG • BANGSILOG • GOTO • SIZZLING SISIG • CRISPY PATA • ARROZ CALDO • HALO-HALO • LUMPIA • BULALO • ';
-document.getElementById('tickerInner').textContent=words+words;})();
-
-/* ---------- MENU RENDER ---------- */
-var tabsEl=document.getElementById('menuTabs'), gridEl=document.getElementById('menuGrid'), activeCat='all';
-CATS.forEach(function(c){
-  var b=document.createElement('button'); b.className='tab'; b.type='button'; b.textContent=c[1];
-  b.setAttribute('role','tab'); b.setAttribute('aria-selected', c[0]==='all'?'true':'false');
-  b.addEventListener('click',function(){activeCat=c[0];
-    tabsEl.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected','false')});
-    b.setAttribute('aria-selected','true'); renderMenu();});
-  tabsEl.appendChild(b);
+/* ---------- BUILD SHOWCASE ---------- */
+var stage=document.getElementById('showStage');
+var layers=[];
+SHOWCASE.forEach(function(s,i){
+  var m=byId[s.id];
+  var L=document.createElement('div'); L.className='dish-layer';
+  var chipsHtml=s.chips.map(function(c){return '<span class="chip"><img src="'+c+'" alt="" loading="lazy"></span>'}).join('');
+  L.innerHTML=
+   '<div class="dish-left">'+
+     '<div class="dish-num">'+String(i+1).padStart(2,'0')+'</div>'+
+     '<div class="dish-cap label">Signature · '+String(i+1).padStart(2,'0')+' / 08</div>'+
+     '<h2 class="dish-name">'+s.lines.join('<br>')+'</h2>'+
+     '<p class="dish-desc">'+m.desc+'</p>'+
+     '<div class="dish-price"><small>Price</small>'+money(m.price)+'</div>'+
+     '<div class="ctl-row"><button class="add-btn" type="button" data-add="'+m.id+'">Add to Cart</button>'+
+     '<span class="qty-ctl"><button type="button" data-dec="'+m.id+'" aria-label="Remove one">−</button><span class="qty-num">0</span><button type="button" data-inc="'+m.id+'" aria-label="Add one">+</button></span></div>'+
+   '</div>'+
+   '<div class="dish-photo"><img src="'+m.img+'" alt="'+m.alt+'">'+chipsHtml+'</div>'+
+   '<div class="giant'+(s.long?' long':'')+'" style="--g1:'+s.g1+';--g2:'+s.g2+'">'+s.word+'</div>';
+  stage.appendChild(L);
+  layers.push({el:L,photo:L.querySelector('.dish-photo'),word:L.querySelector('.giant'),chips:Array.prototype.slice.call(L.querySelectorAll('.chip')),addBtn:L.querySelector('[data-add]'),qtyCtl:L.querySelector('.qty-ctl'),qtyNum:L.querySelector('.qty-num')});
 });
-function renderMenu(){
-  gridEl.innerHTML='';
-  MENU.filter(function(m){return activeCat==='all'||m.cat===activeCat}).forEach(function(m){
-    var q=cart[m.id]||0;
-    var card=document.createElement('article'); card.className='dish'+(m.img?' tilt':'');
-    var html='';
-    if(m.img) html+='<img src="'+m.img+'" alt="'+m.alt+'" loading="lazy">';
-    html+='<div class="dish-body">';
-    if(m.tag) html+='<span class="tag">'+m.tag+'</span>';
-    html+='<div class="dish-top"><h3>'+m.name+'</h3><span class="price">'+money(m.price)+'</span></div>';
-    html+='<p>'+m.desc+'</p>';
-    html+='<div class="add-row"><button class="add-btn'+(q>0?' added':'')+'" type="button" data-add="'+m.id+'">'+(q>0?'Added ✓':'Add to Cart')+'</button>'+
-      '<span class="qty-ctl'+(q>0?' show':'')+'"><button type="button" data-dec="'+m.id+'" aria-label="Remove one">−</button><span class="qty-num">'+q+'</span><button type="button" data-inc="'+m.id+'" aria-label="Add one">+</button></span></div>';
-    html+='</div>';
-    card.innerHTML=html; gridEl.appendChild(card);
+var foot=document.createElement('div'); foot.className='show-foot label'; foot.textContent='Panorama City · Filipino silog house'; stage.appendChild(foot);
+var hint=document.createElement('div'); hint.className='show-hint label'; hint.textContent='Scroll — eight signatures'; stage.appendChild(hint);
+var idx=document.createElement('div'); idx.className='dish-index'; idx.setAttribute('aria-label','Dish index');
+SHOWCASE.forEach(function(s,i){
+  var b=document.createElement('button'); b.type='button'; b.textContent=String(i+1).padStart(2,'0')+' '+byId[s.id].name;
+  b.addEventListener('click',function(){ var t=document.getElementById('showTrack'); var seg=(t.offsetHeight-window.innerHeight)/8; window.scrollTo({top:t.offsetTop+i*seg+seg*0.3,behavior:REDUCED?'auto':'smooth'}); });
+  idx.appendChild(b);
+});
+stage.appendChild(idx);
+var idxBtns=Array.prototype.slice.call(idx.querySelectorAll('button'));
+
+/* ---------- MARQUEE ---------- */
+(function(){var words=['Tapsilog','Tocilog','Bangsilog','Longsilog','Goto','Sizzling Sisig','Crispy Pata','Halo-Halo','Sinangag','Calamansi'];
+var html=words.map(function(w){return w+' <i>•</i> '}).join('');
+document.getElementById('marqueeInner').innerHTML=html+html;})();
+
+/* ---------- MENU LIST ---------- */
+function ctlHtml(id){
+  var q=cart[id]||0;
+  return '<button class="mini-add'+(q>0?' added':'')+'" type="button" data-add="'+id+'" aria-label="Add '+byId[id].name+'">'+(q>0?'✓':'+')+'</button>'+
+   '<span class="qty-ctl'+(q>0?' show':'')+'"><button type="button" data-dec="'+id+'" aria-label="Remove one">−</button><span class="qty-num">'+q+'</span><button type="button" data-inc="'+id+'" aria-label="Add one">+</button></span>';
+}
+function renderMenuList(){
+  var host=document.getElementById('menuList'); host.innerHTML='';
+  CATS.forEach(function(c){
+    var lab=document.createElement('div'); lab.className='cat-label label'; lab.textContent=c[1]; host.appendChild(lab);
+    var list=document.createElement('div'); list.className='dlist';
+    MENU.filter(function(m){return m.cat===c[0]}).forEach(function(m){
+      var r=document.createElement('div'); r.className='drow mrow'; if(m.img) r.setAttribute('data-img',m.img);
+      r.innerHTML='<span class="nm">'+m.name+'</span><span class="dots"></span><span class="pr">'+money(m.price)+'</span>'+ctlHtml(m.id);
+      list.appendChild(r);
+    });
+    host.appendChild(list);
   });
-  bindMenuButtons(); attachTilt();
 }
-function bindMenuButtons(){
-  gridEl.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){changeQty(b.getAttribute('data-add'),1); toast(byId[b.getAttribute('data-add')].name+' added to cart');})});
-  gridEl.querySelectorAll('[data-inc]').forEach(function(b){b.addEventListener('click',function(){changeQty(b.getAttribute('data-inc'),1)})});
-  gridEl.querySelectorAll('[data-dec]').forEach(function(b){b.addEventListener('click',function(){changeQty(b.getAttribute('data-dec'),-1)})});
+function renderShareList(){
+  var host=document.getElementById('shareList'); host.innerHTML='';
+  ['pata','bulalo','sisig','lumpia','canton'].forEach(function(id){
+    var m=byId[id];
+    var r=document.createElement('div'); r.className='drow'; if(m.img) r.setAttribute('data-img',m.img);
+    r.innerHTML='<span class="nm">'+m.name+'</span><span class="dots"></span><span class="pr">'+money(m.price)+'</span>'+ctlHtml(id);
+    host.appendChild(r);
+  });
 }
-function changeQty(id,d){ cart[id]=Math.max(0,(cart[id]||0)+d); if(cart[id]===0) delete cart[id]; renderMenu(); renderCart(); }
+function renderBoard(){
+  var host=document.getElementById('boardCols'); host.innerHTML='';
+  var cols=[document.createElement('div'),document.createElement('div'),document.createElement('div')];
+  MENU.forEach(function(m,i){
+    var r=document.createElement('div'); r.className='brow'+(m.tag?' hl':'');
+    r.innerHTML='<span class="nm">'+m.name+'</span><span class="dots"></span><span class="pr">'+money(m.price)+'</span>';
+    cols[i%3].appendChild(r);
+  });
+  cols.forEach(function(c){host.appendChild(c)});
+}
+
+/* ---------- CART CORE ---------- */
 function cartCount(){return Object.keys(cart).reduce(function(s,k){return s+cart[k]},0)}
 function cartTotal(){return Object.keys(cart).reduce(function(s,k){return s+cart[k]*byId[k].price},0)}
-
-/* ---------- 3D TILT on featured cards ---------- */
-function attachTilt(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  gridEl.querySelectorAll('.tilt').forEach(function(card){
-    card.addEventListener('pointermove',function(e){
-      var r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      card.style.transform='perspective(800px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)';
-    });
-    card.addEventListener('pointerleave',function(){card.style.transform=''});
+function changeQty(id,d){
+  cart[id]=Math.max(0,(cart[id]||0)+d); if(cart[id]===0) delete cart[id];
+  renderMenuList(); renderShareList(); syncShowcase(); syncTrio(); renderCart();
+}
+function syncShowcase(){
+  layers.forEach(function(L,i){
+    var id=SHOWCASE[i].id, q=cart[id]||0;
+    L.addBtn.textContent=q>0?'Added ✓':'Add to Cart'; L.addBtn.classList.toggle('added',q>0);
+    L.qtyCtl.classList.toggle('show',q>0); L.qtyNum.textContent=q;
   });
 }
+function syncTrio(){
+  document.querySelectorAll('#trioRow [data-add]').forEach(function(b){
+    var q=cart[b.getAttribute('data-add')]||0;
+    b.textContent=q>0?'✓':'+'; b.classList.toggle('added',q>0);
+  });
+}
+document.addEventListener('click',function(e){
+  var add=e.target.closest('[data-add]'); if(add){ var id=add.getAttribute('data-add'); changeQty(id,1); toast(byId[id].name+' added to cart'); return; }
+  var inc=e.target.closest('[data-inc]'); if(inc){ changeQty(inc.getAttribute('data-inc'),1); return; }
+  var dec=e.target.closest('[data-dec]'); if(dec){ changeQty(dec.getAttribute('data-dec'),-1); return; }
+  var cinc=e.target.closest('[data-cinc]'); if(cinc){ changeQty(cinc.getAttribute('data-cinc'),1); return; }
+  var cdec=e.target.closest('[data-cdec]'); if(cdec){ changeQty(cdec.getAttribute('data-cdec'),-1); return; }
+});
 
 /* ---------- SHEETS ---------- */
 function openSheet(id){document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'}
 function closeSheet(id){document.getElementById(id).classList.remove('open'); document.body.style.overflow=''}
 document.querySelectorAll('[data-close]').forEach(function(el){el.addEventListener('click',function(){closeSheet(el.getAttribute('data-close'))})});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.sheet.open').forEach(function(s){s.classList.remove('open')}); document.body.style.overflow=''});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ document.querySelectorAll('.sheet.open').forEach(function(s){s.classList.remove('open')}); document.body.style.overflow=''; } });
 
-/* ---------- CART ---------- */
+/* ---------- CART VIEWS ---------- */
 function renderCart(){
   var n=cartCount(), total=cartTotal();
   document.getElementById('cartCount').textContent=n;
@@ -507,8 +739,6 @@ function renderCart(){
       '<b>'+money(m.price*cart[id])+'</b>';
     lines.appendChild(row);
   });
-  lines.querySelectorAll('[data-cinc]').forEach(function(b){b.addEventListener('click',function(){changeQty(b.getAttribute('data-cinc'),1)})});
-  lines.querySelectorAll('[data-cdec]').forEach(function(b){b.addEventListener('click',function(){changeQty(b.getAttribute('data-cdec'),-1)})});
 }
 function showCartView(v){
   document.getElementById('cartView').classList.toggle('hidden',v!=='cart');
@@ -519,6 +749,7 @@ function showCartView(v){
 function openCart(){ showCartView('cart'); renderCart(); openSheet('cartSheet'); }
 document.getElementById('cartBtn').addEventListener('click',openCart);
 document.getElementById('cartBtn2').addEventListener('click',openCart);
+document.getElementById('cartBtn3').addEventListener('click',openCart);
 document.getElementById('toCheckout').addEventListener('click',function(){ if(cartCount()) showCartView('checkout'); });
 document.getElementById('backToCart').addEventListener('click',function(){showCartView('cart')});
 
@@ -533,10 +764,9 @@ document.getElementById('checkoutForm').addEventListener('submit',function(e){
     time:document.getElementById('coTime').value, notes:document.getElementById('coNotes').value.trim(),
     items:items, total:cartTotal(), status:0, placed:new Date()};
   orders.unshift(order);
-  /* simulated kitchen progression for this demo visit */
   setTimeout(function(){ if(order.status===0){order.status=1; syncOrderViews(); toast('Order '+order.ref+' is now Preparing');} }, 30000);
   setTimeout(function(){ if(order.status===1){order.status=2; syncOrderViews(); toast('Order '+order.ref+' is Ready for Pickup');} }, 75000);
-  cart={}; renderMenu(); renderCart();
+  cart={}; renderMenuList(); renderShareList(); syncShowcase(); syncTrio(); renderCart();
   document.getElementById('confRef').textContent=ref;
   document.getElementById('confMeta').textContent='For '+order.name+' · Pickup: '+order.time+' · Pay at counter';
   document.getElementById('confItems').innerHTML=items.map(function(i){return '<div style="display:flex;justify-content:space-between;padding:4px 0"><span>'+i.qty+' × '+i.name+'</span><b>'+money(i.qty*i.price)+'</b></div>'}).join('');
@@ -549,10 +779,10 @@ document.getElementById('confTrack').addEventListener('click',function(){ closeS
 function orderCard(o,owner){
   var steps=STATUSES.map(function(s,i){return '<i class="'+(i<=o.status?'on':'')+'"></i>'}).join('');
   var items=o.items.map(function(i){return i.qty+' × '+i.name}).join(', ');
-  var html='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b>'+o.ref+'</b><span class="status-pill '+STCLASS[o.status]+'">'+STATUSES[o.status]+'</span></div>'+
+  var html='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-family:var(--serif)">'+o.ref+'</b><span class="status-pill '+STCLASS[o.status]+'">'+STATUSES[o.status]+'</span></div>'+
     '<p class="meta">'+items+'</p><p class="meta">For '+o.name+' · '+o.time+' · <b style="color:var(--ink)">'+money(o.total)+'</b> due at pickup</p>'+
     '<div class="progress">'+steps+'</div>';
-  if(owner && o.status<3) html+='<button class="btn btn-dark" type="button" data-advance="'+o.ref+'" style="margin-top:10px">Advance to “'+STATUSES[o.status+1]+'”</button>';
+  if(owner && o.status<3) html+='<button class="btn" type="button" data-advance="'+o.ref+'" style="margin-top:10px">Advance to “'+STATUSES[o.status+1]+'”</button>';
   var d=document.createElement('div'); d.className='order-card'; d.innerHTML=html; return d;
 }
 function renderOrders(){
@@ -598,10 +828,10 @@ document.getElementById('changeCodeForm').addEventListener('submit',function(e){
   e.preventDefault();
   var cur=document.getElementById('ccCurrent').value, nw=document.getElementById('ccNew').value, msg=document.getElementById('ccMsg');
   msg.classList.remove('hidden');
-  if(nw.length<4){ msg.textContent='New code needs at least 4 characters.'; msg.style.color='var(--red)'; return; }
+  if(nw.length<4){ msg.textContent='New code needs at least 4 characters.'; msg.style.color='#ff7a4d'; return; }
   sha256(cur).then(function(h){
-    if(h!==OWNER_HASH){ msg.textContent='Current code is incorrect.'; msg.style.color='var(--red)'; return; }
-    sha256(nw).then(function(nh){ OWNER_HASH=nh; msg.textContent='Access code updated for this device session.'; msg.style.color='var(--green)';
+    if(h!==OWNER_HASH){ msg.textContent='Current code is incorrect.'; msg.style.color='#ff7a4d'; return; }
+    sha256(nw).then(function(nh){ OWNER_HASH=nh; msg.textContent='Access code updated for this device session.'; msg.style.color='#a9e5bc';
       document.getElementById('ccCurrent').value=''; document.getElementById('ccNew').value=''; });
   });
 });
@@ -611,81 +841,122 @@ var toastTimer;
 function toast(t){ var el=document.getElementById('toast'); el.textContent=t; el.classList.add('show');
   clearTimeout(toastTimer); toastTimer=setTimeout(function(){el.classList.remove('show')},2600); }
 
-renderMenu(); renderCart();
-</script>
-
-<script>
-/* ---------- 3D SILOG PLATE (Three.js) ---------- */
+/* ---------- HOVER THUMBNAIL (menu) ---------- */
 (function(){
-  var host=document.getElementById('plate3d');
-  if(!window.THREE){ document.getElementById('plateFallback').style.display='flex'; return; }
-  try{
-    var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-    host.appendChild(renderer.domElement);
-    var scene=new THREE.Scene();
-    var camera=new THREE.PerspectiveCamera(38,1,0.1,100); camera.position.set(0,5.4,7.2); camera.lookAt(0,0,0);
-    scene.add(new THREE.AmbientLight(0xfff2dd,0.75));
-    var key=new THREE.DirectionalLight(0xffe9c4,0.9); key.position.set(4,8,3); scene.add(key);
-    var fill=new THREE.PointLight(0xff9a3c,0.55,30); fill.position.set(-5,3,-2); scene.add(fill);
-
-    var plate=new THREE.Group(); scene.add(plate);
-    function mat(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r==null?0.65:r,metalness:0.04})}
-    /* plate */
-    var base=new THREE.Mesh(new THREE.CylinderGeometry(2.55,2.15,0.22,48), mat(0xf7ecd7,0.35)); base.position.y=-0.35; plate.add(base);
-    var rim=new THREE.Mesh(new THREE.TorusGeometry(2.5,0.09,14,64), mat(0xe9a426,0.4)); rim.rotation.x=Math.PI/2; rim.position.y=-0.24; plate.add(rim);
-    var inner=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.3,0.1,48), mat(0xfff8ea,0.3)); inner.position.y=-0.22; plate.add(inner);
-    /* garlic rice mound */
-    var rice=new THREE.Mesh(new THREE.SphereGeometry(0.95,28,20), mat(0xf3e3bd,0.9));
-    rice.scale.set(1.15,0.55,1.15); rice.position.set(-0.75,0.05,-0.55); plate.add(rice);
-    for(var i=0;i<14;i++){ var bit=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.04,0.09), mat(0xc98d2e,0.8));
-      var a=Math.random()*Math.PI*2, rr=Math.random()*0.7;
-      bit.position.set(-0.75+Math.cos(a)*rr, 0.52-Math.abs(rr)*0.18, -0.55+Math.sin(a)*rr); bit.rotation.y=Math.random()*3; plate.add(bit); }
-    /* fried egg */
-    var white=new THREE.Mesh(new THREE.CylinderGeometry(0.72,0.78,0.1,26), mat(0xfffdf4,0.5));
-    white.position.set(0.95,0.02,0.75); white.scale.set(1.15,1,0.9); plate.add(white);
-    var yolk=new THREE.Mesh(new THREE.SphereGeometry(0.34,24,18), mat(0xf59e0b,0.35));
-    yolk.scale.set(1,0.62,1); yolk.position.set(0.95,0.14,0.75); plate.add(yolk);
-    /* tapa strips */
-    var tapaCols=[0x6b3410,0x7c4218,0x5d2c0c,0x84491f];
-    for(var t=0;t<5;t++){ var strip=new THREE.Mesh(new THREE.BoxGeometry(1.05,0.13,0.34), mat(tapaCols[t%4],0.55));
-      strip.position.set(0.75+((t%2)*0.25-0.1), 0.06+t*0.02, -0.95+t*0.3); strip.rotation.y=-0.35+((t%3)*0.14); plate.add(strip); }
-    /* longganisa */
-    for(var l=0;l<2;l++){ var sau=new THREE.Group();
-      var body=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.85,16), mat(0x9e2b1f,0.5));
-      body.rotation.z=Math.PI/2; sau.add(body);
-      [-0.42,0.42].forEach(function(x){ var cap=new THREE.Mesh(new THREE.SphereGeometry(0.17,14,12), mat(0x9e2b1f,0.5)); cap.position.x=x; sau.add(cap); });
-      sau.position.set(-1.15,0.05,0.85+l*0.42); sau.rotation.y=0.5; plate.add(sau); }
-    /* tomato + cucumber */
-    var tom=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.09,20), mat(0xd63a2a,0.45)); tom.position.set(1.65,-0.05,-0.15); plate.add(tom);
-    var cuc=new THREE.Mesh(new THREE.CylinderGeometry(0.26,0.26,0.08,20), mat(0x7fae4c,0.5)); cuc.position.set(-1.7,-0.05,0.05); plate.add(cuc);
-    /* steam */
-    var steam=[];
-    for(var s=0;s<10;s++){ var p=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,8),
-      new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.16}));
-      p.position.set((Math.random()-0.5)*2.4, 0.8+Math.random()*1.6, (Math.random()-0.5)*2.4);
-      p.userData.o=Math.random()*Math.PI*2; scene.add(p); steam.push(p); }
-    plate.rotation.x=0.12;
-
-    var dragging=false, vel=0.006, lastX=0;
-    renderer.domElement.addEventListener('pointerdown',function(e){dragging=true; lastX=e.clientX});
-    window.addEventListener('pointerup',function(){dragging=false});
-    window.addEventListener('pointermove',function(e){ if(dragging){ plate.rotation.y+=(e.clientX-lastX)*0.012; lastX=e.clientX; }});
-    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function size(){ var w=host.clientWidth,h=host.clientHeight; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
-    size(); window.addEventListener('resize',size);
-    var clock=new THREE.Clock();
-    (function loop(){
-      requestAnimationFrame(loop);
-      var t=clock.getElapsedTime();
-      if(!dragging && !reduce) plate.rotation.y+=vel;
-      plate.position.y=Math.sin(t*1.1)*0.05;
-      steam.forEach(function(p,i){ p.position.y=0.8+((t*0.35+p.userData.o)%1.8); p.position.x+=Math.sin(t+i)*0.0012;
-        p.material.opacity=0.16*(1-(((t*0.35+p.userData.o)%1.8)/1.8)); });
-      renderer.render(scene,camera);
-    })();
-  }catch(err){ document.getElementById('plateFallback').style.display='flex'; }
+  if(!window.matchMedia('(pointer:fine)').matches) return;
+  var thumb=document.getElementById('hoverThumb');
+  document.getElementById('menuList').addEventListener('mousemove',function(e){
+    var row=e.target.closest('[data-img]');
+    if(!row){ thumb.classList.remove('on'); return; }
+    if(thumb.getAttribute('src')!==row.getAttribute('data-img')) thumb.setAttribute('src',row.getAttribute('data-img'));
+    thumb.style.left=e.clientX+'px'; thumb.style.top=e.clientY+'px'; thumb.classList.add('on');
+  });
+  document.getElementById('menuList').addEventListener('mouseleave',function(){ thumb.classList.remove('on'); });
 })();
+
+/* ---------- TRIO ENTRANCE ---------- */
+(function(){
+  var cards=document.querySelectorAll('.tcard');
+  if(!('IntersectionObserver' in window)||REDUCED){ cards.forEach(function(c){c.classList.add('in')}); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); },{threshold:.25});
+  cards.forEach(function(c){io.observe(c)});
+})();
+
+/* ---------- EMBERS ---------- */
+(function(){
+  var sec=document.getElementById('fireSec');
+  for(var i=0;i<14;i++){
+    var s=document.createElement('span'); s.className='ember';
+    var sz=2+Math.random()*4;
+    s.style.width=sz+'px'; s.style.height=sz+'px';
+    s.style.left=(45+Math.random()*50)+'%'; s.style.bottom=(4+Math.random()*20)+'%';
+    s.style.animationDelay=(Math.random()*7)+'s'; s.style.animationDuration=(5+Math.random()*5)+'s';
+    sec.appendChild(s);
+  }
+})();
+
+/* ---------- SCROLL ENGINE ---------- */
+var showTrack=document.getElementById('showTrack'), procTrack=document.getElementById('procTrack'), procStrip=document.getElementById('procStrip');
+var board=document.getElementById('board'), interWord=document.getElementById('interludeWord'), bleedImg=document.getElementById('bleedImg');
+var wipeSec=document.getElementById('wipeSec'), wipeB1=document.getElementById('wipeB1'), wipeB2=document.getElementById('wipeB2');
+var floatys=Array.prototype.slice.call(document.querySelectorAll('.floaty'));
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function sstep(v,a,b){ var t=clamp((v-a)/(b-a),0,1); return t*t*(3-2*t); }
+function layout(){
+  if(REDUCED){ document.getElementById('showTrack').classList.add('showcase-reduced'); showTrack.style.height='auto'; procTrack.style.height='auto'; }
+  else { showTrack.style.height=(window.innerHeight*16)+'px'; procTrack.style.height=(window.innerHeight*3.2)+'px'; }
+}
+function updateShow(){
+  if(REDUCED){ layers.forEach(function(L){L.el.style.opacity=1}); return; }
+  var vh=window.innerHeight;
+  var total=showTrack.offsetHeight-vh;
+  var g=clamp((window.scrollY-showTrack.offsetTop)/total,0,1)*8;
+  var active=Math.min(7,Math.floor(g));
+  layers.forEach(function(L,i){
+    var local=g-i;
+    if(local<-0.25||local>1.15){ L.el.style.opacity=0; L.el.classList.remove('live'); L.el.style.visibility='hidden'; L.el.setAttribute('aria-hidden','true'); return; }
+    L.el.style.visibility='visible'; L.el.removeAttribute('aria-hidden');
+    var fadeIn=sstep(local,-0.2,0.02), fadeOut=1-sstep(local,0.86,1.05);
+    L.el.style.opacity=(fadeIn*fadeOut).toFixed(3);
+    L.el.classList.toggle('live', local>=0&&local<1);
+    /* photo: scales in, settles, beats */
+    var beatA=sstep(local,0,0.3);
+    var sc=(0.86+0.14*fadeIn)*(0.94+0.06*beatA)*(1-0.08*sstep(local,0.86,1.05));
+    L.photo.style.transform='translate(-50%,-50%) scale('+sc.toFixed(3)+')';
+    /* chips explode on beat B, drift on beat C */
+    var eb=sstep(local,0.3,0.62), drift=sstep(local,0.62,1)*14;
+    var pw=L.photo.clientWidth;
+    L.chips.forEach(function(chip,k){
+      var s=SLOTS[k%SLOTS.length];
+      var x=s.x*pw*eb, y=s.y*pw*eb - drift*(k%2?1:-0.6);
+      chip.style.opacity=eb.toFixed(2);
+      chip.style.transform='translate(calc(-50% + '+x.toFixed(1)+'px), calc(-50% + '+y.toFixed(1)+'px)) scale('+(0.3+0.7*eb).toFixed(2)+') rotate('+(s.r*eb).toFixed(1)+'deg)';
+    });
+    /* giant word: stretch-smear swap */
+    var sy=1, blur=0, wop=1;
+    if(local<0){ var t=sstep(local,-0.2,0.02); sy=1.9-0.9*t; blur=(1-t)*12; wop=t; }
+    else if(local>0.82){ var t2=sstep(local,0.82,1.02); sy=1+0.9*t2; blur=t2*12; wop=1-t2; }
+    L.word.style.transform='translateX(-50%) scaleY('+sy.toFixed(3)+')';
+    L.word.style.filter='blur('+blur.toFixed(1)+'px)';
+    L.word.style.opacity=wop.toFixed(2);
+  });
+  idxBtns.forEach(function(b,i){ b.classList.toggle('on', i===active); });
+}
+function updateRest(){
+  var vh=window.innerHeight, sy=window.scrollY;
+  if(!REDUCED){
+    var pt=clamp((sy-procTrack.offsetTop)/(procTrack.offsetHeight-vh),0,1);
+    var maxShift=Math.max(0, procStrip.scrollWidth-window.innerWidth+window.innerWidth*0.06);
+    procStrip.style.transform='translateX('+(-pt*maxShift).toFixed(1)+'px)';
+  }
+  var br=board.getBoundingClientRect();
+  var bp=sstep(br.top, vh*1.05, vh*0.25);
+  board.style.transform='scale('+(1.15-0.15*bp).toFixed(3)+')';
+  board.style.filter='blur('+((1-bp)*7).toFixed(1)+'px)';
+  var ir=interWord.parentElement.getBoundingClientRect();
+  var ip=sstep(ir.top, vh*0.9, vh*0.15);
+  interWord.style.transform='scale('+(0.78+0.3*ip).toFixed(3)+')';
+  interWord.style.opacity=(0.15+0.85*ip).toFixed(2);
+  var fr=bleedImg.parentElement.getBoundingClientRect();
+  var fp=clamp((vh-fr.top)/(vh+fr.height),0,1);
+  bleedImg.style.transform='translateY('+((fp-0.5)*-46).toFixed(1)+'px)';
+  var wr=wipeSec.getBoundingClientRect();
+  var wp=clamp((vh-wr.top)/(vh+wr.height),0,1);
+  wipeB1.style.transform='translateX('+(-34+wp*62)+'vw)';
+  wipeB2.style.transform='translateX('+(30-wp*58)+'vw)';
+  floatys.forEach(function(f,k){
+    var fl=sstep(wp, 0.3+k*0.09, 0.55+k*0.09);
+    f.style.opacity=fl.toFixed(2);
+    f.style.transform='translateY('+((1-fl)*34)+'px) rotate('+((k%2?1:-1)*4*fl)+'deg)';
+  });
+}
+var ticking=false;
+function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ updateShow(); updateRest(); ticking=false; }); } }
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',function(){ layout(); onScroll(); });
+
+renderMenuList(); renderShareList(); renderBoard(); renderCart(); syncShowcase(); syncTrio();
+layout(); updateShow(); updateRest();
 </script>
 </body>
 </html>
