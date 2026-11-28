@@ -168,6 +168,8 @@ em.acc{font-style:italic;color:var(--orange)}
 .brow .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-3px);min-width:12px}
 .brow .pr{font-family:var(--serif);font-weight:700}
 .brow.hl .nm{color:var(--orange)}
+.bcat{margin:18px 0 5px;color:var(--amber)}
+.board-cols>div>.bcat:first-child{margin-top:0}
 @media(max-width:820px){.board-cols{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.board-cols{grid-template-columns:1fr}}
 
@@ -678,13 +680,38 @@ function renderShareList(){
 }
 function renderBoard(){
   var host=document.getElementById('boardCols'); host.innerHTML='';
-  var cols=[document.createElement('div'),document.createElement('div'),document.createElement('div')];
-  MENU.forEach(function(m,i){
-    var r=document.createElement('div'); r.className='brow'+(m.tag?' hl':'');
-    r.innerHTML='<span class="nm">'+m.name+'</span><span class="dots"></span><span class="pr">'+money(m.price)+'</span>';
-    cols[i%3].appendChild(r);
+  /* One ordered entry list — category heading, then its dishes — in exactly
+     the same order as the main menu above. */
+  var entries=[];
+  CATS.forEach(function(c){
+    var items=MENU.filter(function(m){return m.cat===c[0]});
+    if(!items.length) return;
+    entries.push({head:c[1]});
+    items.forEach(function(m){entries.push({item:m})});
   });
-  cols.forEach(function(c){host.appendChild(c)});
+  /* Split into three contiguous runs so the board reads in menu order,
+     top to bottom, column by column. A heading never ends a column —
+     it moves with its dishes into the next one. */
+  var n=entries.length, cuts=[0];
+  for(var c=1;c<3;c++){
+    var cut=Math.round(n*c/3);
+    while(cut>cuts[c-1]+1 && entries[cut-1].head) cut--;
+    cuts.push(cut);
+  }
+  cuts.push(n);
+  for(var k=0;k<3;k++){
+    var col=document.createElement('div');
+    for(var j=cuts[k];j<cuts[k+1];j++){
+      var e=entries[j], r=document.createElement('div');
+      if(e.head){ r.className='bcat label'; r.textContent=e.head; }
+      else{
+        r.className='brow'+(e.item.tag?' hl':'');
+        r.innerHTML='<span class="nm">'+e.item.name+'</span><span class="dots"></span><span class="pr">'+money(e.item.price)+'</span>';
+      }
+      col.appendChild(r);
+    }
+    host.appendChild(col);
+  }
 }
 
 /* ---------- CART CORE ---------- */
